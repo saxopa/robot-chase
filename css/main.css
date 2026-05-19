@@ -1,0 +1,173 @@
+/* ============================================
+   ROBOT CHASE V6 - MAIN STYLES
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    background: #000;
+    font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+    color: #fff;
+    cursor: none;
+}
+
+/* Crosshair Styles */
+#crosshair {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 100;
+    transition: all 0.15s ease;
+}
+
+#crosshair.pistol {
+    width: 42px;
+    height: 42px;
+}
+
+#crosshair.smg {
+    width: 52px;
+    height: 52px;
+}
+
+#crosshair.shotgun {
+    width: 75px;
+    height: 75px;
+}
+
+#crosshair.rifle {
+    width: 35px;
+    height: 35px;
+}
+
+#crosshair.launcher {
+    width: 80px;
+    height: 80px;
+}
+
+.crosshair-ring {
+    position: absolute;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.1s ease;
+}
+
+#crosshair.pistol .crosshair-ring {
+    width: 22px;
+    height: 22px;
+}
+
+#crosshair.smg .crosshair-ring {
+    width: 32px;
+    height: 32px;
+    border-style: dashed;
+}
+
+#crosshair.shotgun .crosshair-ring {
+    width: 55px;
+    height: 55px;
+    border-width: 3px;
+}
+
+#crosshair.rifle .crosshair-ring {
+    width: 16px;
+    height: 16px;
+    border-width: 1px;
+}
+
+#crosshair.launcher .crosshair-ring {
+    width: 60px;
+    height: 60px;
+    border-width: 4px;
+    border-color: #f80;
+}
+
+.crosshair-dot {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: #0ff;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 10px #0ff;
+}
+
+#crosshair.hit .crosshair-ring {
+    border-color: #f00;
+    box-shadow: 0 0 18px #f00;
+    transform: translate(-50%, -50%) scale(1.15);
+}
+
+#crosshair.hit .crosshair-dot {
+    background: #f00;
+    box-shadow: 0 0 18px #f00;
+}
+
+#crosshair.reloading .crosshair-ring {
+    border-color: #ff0;
+    animation: spin 0.4s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+/* Dash Indicator */
+#dash-indicator {
+    position: absolute;
+    bottom: 220px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 13px;
+    color: #0ff;
+    opacity: 0.6;
+    pointer-events: none;
+    z-index: 50;
+    text-shadow: 0 0 10px #0ff;
+    letter-spacing: 1px;
+}
+
+/* Weapon Switch Notification */
+#weapon-switch {
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 26px;
+    color: #0ff;
+    text-shadow: 0 0 25px #0ff;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 100;
+}
+
+#weapon-switch.visible {
+    opacity: 1;
+}
+
+/* Controls Info */
+#controls {
+    position: absolute;
+    bottom: 12px;
+    left: 18px;
+    font-size: 10px;
+    color: #444;
+    pointer-events: none;
+    z-index: 50;
+    letter-spacing: 0.5px;
+}

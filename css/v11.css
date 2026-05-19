@@ -1,0 +1,25 @@
+/* ============================================
+   V11 - Indicateur de pause menu
+   (le viewmodel / minimap / panneau arme sont gérés
+    par leurs modules/css respectifs)
+   ============================================ */
+
+#pause-indicator {
+    position: fixed;
+    left: 50%;
+    top: 46%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+    pointer-events: none;
+    display: none;
+    padding: 14px 30px;
+    font-family: 'Orbitron', system-ui, sans-serif;
+    font-size: 22px;
+    letter-spacing: 4px;
+    color: #0ff;
+    background: rgba(0, 10, 16, .72);
+    border: 1px solid rgba(0, 255, 255, .5);
+    border-radius: 10px;
+    text-shadow: 0 0 12px rgba(0, 255, 255, .8);
+}
+#pause-indicator.visible { display: block; }

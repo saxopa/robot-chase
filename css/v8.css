@@ -1,0 +1,142 @@
+/* ============================================
+   V8 - Roue d'arme + Paramètres + indices manette
+   ============================================ */
+
+/* --- Roue de sélection d'arme --- */
+#weapon-wheel {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    width: 0;
+    height: 0;
+    z-index: 950;
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity .12s ease, transform .12s ease;
+    font-family: 'Orbitron', system-ui, sans-serif;
+}
+#weapon-wheel.visible { opacity: 1; transform: scale(1); }
+
+#weapon-wheel .ww-hub {
+    position: absolute;
+    left: -90px; top: -90px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    border: 2px solid rgba(0, 255, 255, .35);
+    background: radial-gradient(circle, rgba(0, 30, 40, .55), rgba(0, 0, 0, .75));
+}
+#weapon-wheel .ww-item {
+    position: absolute;
+    left: 0; top: 0;
+    width: 92px;
+    text-align: center;
+    color: #9fefff;
+    padding: 8px 4px;
+    border: 1px solid rgba(0, 255, 255, .25);
+    border-radius: 10px;
+    background: rgba(0, 20, 30, .7);
+    transition: transform .08s, background .08s, color .08s;
+}
+#weapon-wheel .ww-item .ww-ico { font-size: 26px; line-height: 1; }
+#weapon-wheel .ww-item .ww-name { font-size: 11px; letter-spacing: 1px; margin-top: 2px; }
+#weapon-wheel .ww-item .ww-key {
+    font-size: 10px; opacity: .6; position: absolute; top: 2px; right: 6px;
+}
+#weapon-wheel .ww-item .ww-cost { font-size: 10px; color: #ffd24a; display: block; }
+#weapon-wheel .ww-item.locked { opacity: .55; filter: grayscale(.6); }
+#weapon-wheel .ww-item.selected {
+    background: rgba(0, 255, 255, .9);
+    color: #001016;
+    box-shadow: 0 0 22px rgba(0, 255, 255, .8);
+}
+#weapon-wheel .ww-center {
+    position: absolute;
+    left: -60px; top: -28px;
+    width: 120px;
+    text-align: center;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    text-shadow: 0 0 8px #0ff;
+}
+
+/* --- Panneau Paramètres --- */
+#settings-panel {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: 460px;
+    height: max-content;
+    max-height: 80vh;
+    padding: 30px 36px;
+    background: rgba(4, 10, 16, .96);
+    border: 2px solid #0ff;
+    border-radius: 14px;
+    box-shadow: 0 0 40px rgba(0, 255, 255, .35);
+    color: #cdefff;
+    font-family: 'Orbitron', system-ui, sans-serif;
+    z-index: 1100;
+    display: none;
+}
+#settings-panel.visible { display: block; }
+#settings-panel h2 {
+    margin: 0 0 22px;
+    text-align: center;
+    letter-spacing: 4px;
+    color: #0ff;
+}
+#settings-panel .set-row {
+    margin: 16px 0;
+    padding: 12px 14px;
+    border: 1px solid rgba(0, 255, 255, .2);
+    border-radius: 8px;
+    transition: border-color .1s, background .1s;
+}
+#settings-panel .set-row.focused {
+    border-color: #0ff;
+    background: rgba(0, 255, 255, .1);
+}
+#settings-panel label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+#settings-panel label span { color: #ffd24a; }
+#settings-panel input[type=range] { width: 100%; accent-color: #0ff; }
+#settings-panel .set-hint {
+    font-size: 11px;
+    opacity: .65;
+    text-align: center;
+    margin: 18px 0 22px;
+}
+#settings-panel .btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: #0ff;
+    color: #001016;
+    border: 0;
+    border-radius: 8px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+/* --- Accueil : indices manette --- */
+#instructions .pad-hint {
+    margin: 14px 0 18px;
+    padding: 10px;
+    border: 1px dashed rgba(0, 255, 255, .4);
+    border-radius: 8px;
+    color: #9fefff;
+    font-size: 14px;
+}
+#instructions .start-btn.alt {
+    margin-top: 10px;
+    background: transparent;
+    border: 1px solid #0ff;
+    color: #0ff;
+}

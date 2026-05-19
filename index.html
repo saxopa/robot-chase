@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROBOT CHASE V11 - Feedback Edition</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/hud.css">
+    <link rel="stylesheet" href="css/menus.css">
+    <link rel="stylesheet" href="css/effects.css">
+    <link rel="stylesheet" href="css/v8.css">
+    <link rel="stylesheet" href="css/v9.css">
+    <link rel="stylesheet" href="css/v10.css">
+    <link rel="stylesheet" href="css/v11.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+
+<body>
+    <!-- Effects -->
+    <div id="vignette"></div>
+    <div id="damage-flash"></div>
+    <div id="particles"></div>
+
+    <!-- Crosshair -->
+    <div id="crosshair" class="pistol">
+        <div class="crosshair-ring"></div>
+        <div class="crosshair-dot"></div>
+    </div>
+
+    <!-- Lunette Sniper (V9) -->
+    <div id="sniper-scope">
+        <div class="scope-mask"></div>
+        <div class="scope-ring"></div>
+        <div class="scope-v"></div>
+        <div class="scope-h"></div>
+        <div class="scope-mil scope-mil-l"></div>
+        <div class="scope-mil scope-mil-r"></div>
+        <div class="scope-mil scope-mil-t"></div>
+        <div class="scope-mil scope-mil-b"></div>
+    </div>
+
+    <!-- HUD Top -->
+    <div id="hud-top">
+        <div class="hud-section">
+            <div class="bar-container" id="health-container">
+                <div class="bar-fill" id="health-bar" style="width:100%"></div>
+                <div class="bar-text" id="health-text">100 / 100</div>
+            </div>
+            <div class="bar-container" id="shield-container">
+                <div class="bar-fill" id="shield-bar" style="width:0%"></div>
+                <div class="bar-text" id="shield-text">BOUCLIER: 0</div>
+            </div>
+            <div class="bar-container" id="energy-container">
+                <div class="bar-fill" id="energy-bar" style="width:0%"></div>
+                <div class="bar-text" id="energy-text">ÉNERGIE: 0 / 100</div>
+            </div>
+            <div id="weapon-display">
+                <div id="weapon-icon">🔫</div>
+                <div id="weapon-info">
+                    <div id="weapon-name">PISTOL</div>
+                    <div id="ammo-display">15 <span>/ 15</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="hud-section hud-center">
+            <div id="score-display">0</div>
+            <div id="combo-display">COMBO x1</div>
+        </div>
+        <div class="hud-section hud-right">
+            <div id="level-display">NIVEAU 1</div>
+            <div id="wave-display">VAGUE 1/5</div>
+            <div id="enemies-count">Ennemis: 0</div>
+        </div>
+    </div>
+
+    <!-- Objectives -->
+    <div id="objectives">
+        <h3>◈ OBJECTIFS</h3>
+        <div id="obj-list"></div>
+    </div>
+
+    <!-- Weapon Panel -->
+    <div id="weapon-unlock-panel">
+        <div class="weapon-slot active unlocked" data-weapon="pistol">
+            <div class="key">1</div>
+            <div class="icon">🔫</div>
+            <div class="name">Pistol</div>
+        </div>
+        <div class="weapon-slot locked" data-weapon="smg">
+            <div class="key">2</div>
+            <div class="icon">🔧</div>
+            <div class="name">SMG</div>
+            <div class="cost">50 énergie</div>
+        </div>
+        <div class="weapon-slot locked" data-weapon="shotgun">
+            <div class="key">3</div>
+            <div class="icon">💥</div>
+            <div class="name">Shotgun</div>
+            <div class="cost">100 énergie</div>
+        </div>
+        <div class="weapon-slot locked" data-weapon="rifle">
+            <div class="key">4</div>
+            <div class="icon">🎯</div>
+            <div class="name">Sniper</div>
+            <div class="cost">200 énergie</div>
+        </div>
+        <div class="weapon-slot locked" data-weapon="launcher">
+            <div class="key">5</div>
+            <div class="icon">🚀</div>
+            <div class="name">Rocket</div>
+            <div class="cost">400 énergie</div>
+        </div>
+    </div>
+
+    <!-- Indicators -->
+    <div id="dash-indicator">[SHIFT] DASH</div>
+    <div id="weapon-switch"></div>
+    <div id="powerups-display"></div>
+
+    <!-- Pause menu (V11) -->
+    <div id="pause-indicator">⏸ PAUSE — MENU OUVERT</div>
+
+    <!-- Objective Arrow (V10) -->
+    <div id="objective-arrow">
+        <div class="oa-tri"></div>
+        <div id="objective-arrow-dist"></div>
+    </div>
+
+    <!-- Weapon Wheel (V8) -->
+    <div id="weapon-wheel"></div>
+
+    <!-- Settings Panel (V8) -->
+    <div id="settings-panel">
+        <h2>PARAMÈTRES</h2>
+        <div class="set-row" id="setrow-mouse">
+            <label>Sensibilité Souris <span id="setval-mouse"></span></label>
+            <input type="range" id="set-mouse">
+        </div>
+        <div class="set-row" id="setrow-pad">
+            <label>Sensibilité Manette <span id="setval-pad"></span></label>
+            <input type="range" id="set-pad">
+        </div>
+        <p class="set-hint">Manette : D-pad ↑↓ choisir · ←→ régler · Rond/Croix fermer</p>
+        <button id="settings-close" class="btn">FERMER</button>
+    </div>
+
+    <!-- Controls -->
+    <div id="controls">
+        Clavier: ZQSD Bouger · Clic Tirer · R Recharger · Shift Dash · G Roue · 1-5 Armes &nbsp;|&nbsp;
+        Manette: L1 Roue · Rond Dash · Carré Recharge · R2 Tirer · L2 Viser
+    </div>
+
+    <!-- Minimap -->
+    <div id="minimap-container">
+        <canvas id="minimap"></canvas>
+        <div id="gamepad-status">Manette: --</div>
+    </div>
+
+    <!-- Announcement -->
+    <div id="announcement">
+        <h1 id="announce-title"></h1>
+        <p id="announce-sub"></p>
+    </div>
+
+    <!-- Instructions -->
+    <div id="instructions">
+        <h1>ROBOT CHASE</h1>
+        <div class="version">VERSION 11.0 - FEEDBACK EDITION</div>
+
+        <div class="features">
+            <div class="feature"><b>◆</b> 5 armes déblocables</div>
+            <div class="feature"><b>◆</b> Lance-roquettes explosif</div>
+            <div class="feature"><b>◆</b> Décor urbain immersif</div>
+            <div class="feature"><b>◆</b> Système d'énergie avancé</div>
+            <div class="feature"><b>◆</b> Boss épiques</div>
+            <div class="feature"><b>◆</b> Architecture optimisée</div>
+            <div class="feature"><b>◆</b> 3 niveaux uniques</div>
+            <div class="feature"><b>◆</b> Effets visuels améliorés</div>
+        </div>
+
+        <div class="controls-grid">
+            <div class="control-item"><span>ZQSD</span> Déplacer</div>
+            <div class="control-item"><span>Souris</span> Viser</div>
+            <div class="control-item"><span>Clic G</span> Tirer</div>
+            <div class="control-item"><span>Clic D</span> Zoom</div>
+            <div class="control-item"><span>R</span> Recharger</div>
+            <div class="control-item"><span>Shift</span> Dash</div>
+            <div class="control-item"><span>F</span> Lampe</div>
+            <div class="control-item"><span>1-5 / G</span> Armes / Roue</div>
+            <div class="control-item"><span>Manette</span> PS4/PS5/Xbox</div>
+        </div>
+
+        <div class="pad-hint">🎮 100% manette : <b>Croix</b> = Commencer · <b>Carré</b> = Paramètres</div>
+
+        <button class="start-btn" onclick="startGame()">COMMENCER (Souris)</button>
+        <button class="start-btn alt" onclick="openSettings()">PARAMÈTRES</button>
+    </div>
+
+    <!-- Game Over -->
+    <div id="game-over" class="overlay-screen">
+        <h1>GAME OVER</h1>
+        <div class="stats">
+            <div class="stat">Score Final <span id="final-score">0</span></div>
+            <div class="stat">Niveau <span id="final-level">1</span></div>
+            <div class="stat">Vague <span id="final-wave">1</span></div>
+            <div class="stat">Éliminations <span id="final-kills">0</span></div>
+            <div class="stat">Meilleur Combo <span id="final-combo">1</span></div>
+            <div class="stat">Précision <span id="final-accuracy">0%</span></div>
+        </div>
+        <button class="btn" onclick="restartGame()">REJOUER</button>
+    </div>
+
+    <!-- Level Complete -->
+    <div id="level-complete" class="overlay-screen">
+        <h1>NIVEAU TERMINÉ !</h1>
+        <div class="stats">
+            <div class="stat">Score <span id="lc-score">0</span></div>
+            <div class="stat">Bonus Temps <span id="lc-time">0</span></div>
+            <div class="stat">Bonus Précision <span id="lc-acc">0</span></div>
+        </div>
+        <button class="btn" onclick="nextLevel()">NIVEAU SUIVANT</button>
+    </div>
+
+    <!-- Game Script -->
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>

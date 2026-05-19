@@ -1,0 +1,82 @@
+/* ============================================
+   V9 - Lunette Sniper
+   Affichée seulement en visant avec le SNIPER.
+   ============================================ */
+
+#sniper-scope {
+    position: fixed;
+    inset: 0;
+    z-index: 900;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .12s ease;
+}
+#sniper-scope.visible { opacity: 1; }
+
+/* Masque noir : tout est noir sauf le disque central (la lentille) */
+#sniper-scope .scope-mask {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%,
+        rgba(0, 0, 0, 0) 0,
+        rgba(0, 0, 0, 0) calc(38vh - 2px),
+        rgba(0, 0, 0, .92) 38vh,
+        #000 42vh,
+        #000 100%);
+}
+
+/* Anneau de la lunette */
+#sniper-scope .scope-ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 76vh;
+    height: 76vh;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 2px solid rgba(180, 255, 200, .35);
+    box-shadow: inset 0 0 60px rgba(0, 0, 0, .65);
+}
+
+/* Réticule en croix */
+#sniper-scope .scope-v,
+#sniper-scope .scope-h {
+    position: absolute;
+    background: rgba(120, 255, 160, .8);
+}
+#sniper-scope .scope-v {
+    left: 50%; top: 50%;
+    width: 1px; height: 76vh;
+    transform: translate(-50%, -50%);
+}
+#sniper-scope .scope-h {
+    left: 50%; top: 50%;
+    width: 76vh; height: 1px;
+    transform: translate(-50%, -50%);
+}
+/* Point central rouge */
+#sniper-scope .scope-v::after {
+    content: '';
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 4px; height: 4px;
+    background: #ff3b30;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 6px #ff3b30;
+}
+
+/* Graduations (mil-dots) autour du centre */
+#sniper-scope .scope-mil {
+    position: absolute;
+    left: 50%; top: 50%;
+    background: rgba(120, 255, 160, .9);
+}
+#sniper-scope .scope-mil-l,
+#sniper-scope .scope-mil-r { width: 14px; height: 2px; }
+#sniper-scope .scope-mil-t,
+#sniper-scope .scope-mil-b { width: 2px; height: 14px; }
+#sniper-scope .scope-mil-l { transform: translate(-90px, -50%); }
+#sniper-scope .scope-mil-r { transform: translate(76px,  -50%); }
+#sniper-scope .scope-mil-t { transform: translate(-50%, -90px); }
+#sniper-scope .scope-mil-b { transform: translate(-50%, 76px); }

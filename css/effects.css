@@ -1,0 +1,305 @@
+/* ============================================
+   ROBOT CHASE V6 - VISUAL EFFECTS
+   ============================================ */
+
+/* Vignette Effect */
+#vignette {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 40;
+    background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.65) 100%);
+}
+
+/* Damage Flash */
+#damage-flash {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 45;
+    background: radial-gradient(ellipse at center, transparent 30%, rgba(255, 0, 0, 0.5) 100%);
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+#damage-flash.active {
+    opacity: 1;
+}
+
+/* Particles Container */
+#particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 35;
+    overflow: hidden;
+}
+
+/* Particle */
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: particleFade 0.6s ease-out forwards;
+}
+
+@keyframes particleFade {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+}
+
+/* Bullet Trail */
+.bullet-trail {
+    position: absolute;
+    background: linear-gradient(90deg, transparent, #ff0);
+    height: 2px;
+    pointer-events: none;
+    animation: trailFade 0.2s ease-out forwards;
+}
+
+@keyframes trailFade {
+    0% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Explosion Effect */
+.explosion {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ff0 0%, #f80 40%, #f00 70%, transparent 100%);
+    pointer-events: none;
+    animation: explode 0.4s ease-out forwards;
+}
+
+@keyframes explode {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
+
+/* Muzzle Flash */
+.muzzle-flash {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: radial-gradient(circle, #fff 0%, #ff0 30%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: flashFade 0.08s ease-out forwards;
+}
+
+@keyframes flashFade {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+}
+
+/* Hit Marker */
+.hit-marker {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    pointer-events: none;
+    animation: hitFade 0.3s ease-out forwards;
+}
+
+.hit-marker::before,
+.hit-marker::after {
+    content: '';
+    position: absolute;
+    background: #f00;
+    top: 50%;
+    left: 50%;
+}
+
+.hit-marker::before {
+    width: 16px;
+    height: 2px;
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.hit-marker::after {
+    width: 2px;
+    height: 16px;
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+@keyframes hitFade {
+    0% {
+        opacity: 1;
+        transform: scale(0.5);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1);
+    }
+}
+
+/* Damage Number */
+.damage-number {
+    position: absolute;
+    font-size: 16px;
+    font-weight: bold;
+    color: #ff0;
+    text-shadow: 0 0 8px #f00, 2px 2px 0 #000;
+    pointer-events: none;
+    animation: damageFloat 0.8s ease-out forwards;
+    z-index: 60;
+}
+
+.damage-number.critical {
+    font-size: 24px;
+    color: #f00;
+}
+
+@keyframes damageFloat {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.7);
+    }
+}
+
+/* Screen Shake Effect */
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    20% {
+        transform: translateX(-6px) rotate(-0.5deg);
+    }
+
+    40% {
+        transform: translateX(6px) rotate(0.5deg);
+    }
+
+    60% {
+        transform: translateX(-4px) rotate(-0.3deg);
+    }
+
+    80% {
+        transform: translateX(4px) rotate(0.3deg);
+    }
+}
+
+.screen-shake {
+    animation: shake 0.15s ease-in-out;
+}
+
+/* Pickup Glow Effect */
+.pickup-glow {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: glowPulse 1s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 15px currentColor;
+        transform: scale(1);
+    }
+
+    50% {
+        box-shadow: 0 0 30px currentColor;
+        transform: scale(1.1);
+    }
+}
+
+/* Level Transition Overlay */
+#level-transition {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #000;
+    z-index: 400;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+#level-transition.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* Boss Warning */
+.boss-warning {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 48px;
+    font-weight: 900;
+    color: #f00;
+    text-shadow: 0 0 30px #f00;
+    animation: bossWarn 0.5s ease-in-out infinite;
+    z-index: 150;
+}
+
+@keyframes bossWarn {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    50% {
+        opacity: 0.5;
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+}

@@ -1,0 +1,214 @@
+/* ============================================
+   ROBOT CHASE V6 - MENU STYLES
+   ============================================ */
+
+/* Instructions / Start Screen */
+#instructions {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    background: linear-gradient(145deg, rgba(0, 10, 20, 0.95), rgba(0, 5, 15, 0.98));
+    padding: 45px 55px;
+    border-radius: 18px;
+    border: 2px solid #0ff;
+    box-shadow: 0 0 60px rgba(0, 255, 255, 0.25), inset 0 0 30px rgba(0, 0, 0, 0.5);
+    z-index: 200;
+    max-width: 600px;
+}
+
+#instructions h1 {
+    font-size: 52px;
+    color: #0ff;
+    text-shadow: 0 0 35px #0ff, 0 0 70px #0ff;
+    margin-bottom: 8px;
+    letter-spacing: 6px;
+    font-weight: 900;
+}
+
+#instructions .version {
+    font-size: 14px;
+    color: #f80;
+    margin-bottom: 28px;
+    letter-spacing: 3px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 20px;
+    margin-bottom: 28px;
+    text-align: left;
+}
+
+.feature {
+    font-size: 13px;
+    color: #aaa;
+    padding: 6px 0;
+}
+
+.feature b {
+    color: #0ff;
+    margin-right: 8px;
+}
+
+.controls-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.control-item {
+    background: rgba(0, 255, 255, 0.08);
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 11px;
+    color: #888;
+    border: 1px solid #1a3a4a;
+}
+
+.control-item span {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    color: #0ff;
+    margin-bottom: 3px;
+}
+
+.start-btn {
+    font-size: 20px;
+    padding: 18px 55px;
+    background: linear-gradient(135deg, #0ff, #0aa);
+    border: none;
+    border-radius: 10px;
+    color: #000;
+    cursor: pointer;
+    font-weight: bold;
+    letter-spacing: 3px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.4);
+}
+
+.start-btn:hover {
+    background: linear-gradient(135deg, #fff, #0ff);
+    transform: scale(1.05);
+    box-shadow: 0 0 50px rgba(0, 255, 255, 0.6);
+}
+
+/* Announcement */
+#announcement {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    pointer-events: none;
+    z-index: 150;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+#announcement.visible {
+    opacity: 1;
+}
+
+#announce-title {
+    font-size: 58px;
+    font-weight: 900;
+    text-shadow: 0 0 35px currentColor;
+    letter-spacing: 4px;
+    animation: pulseAnnounce 0.6s ease-in-out;
+}
+
+#announce-sub {
+    font-size: 20px;
+    color: #fff;
+    margin-top: 12px;
+    text-shadow: 0 0 15px #fff;
+}
+
+@keyframes pulseAnnounce {
+    0% {
+        transform: scale(0.7);
+        opacity: 0;
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Overlay Screens (Game Over / Level Complete) */
+.overlay-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 300;
+}
+
+.overlay-screen h1 {
+    font-size: 60px;
+    color: #f00;
+    text-shadow: 0 0 40px #f00;
+    margin-bottom: 30px;
+    letter-spacing: 5px;
+}
+
+#level-complete h1 {
+    color: #0f0;
+    text-shadow: 0 0 40px #0f0;
+}
+
+.stats {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 35px;
+}
+
+.stat {
+    font-size: 18px;
+    color: #888;
+    display: flex;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.stat span {
+    color: #0ff;
+    font-weight: bold;
+}
+
+.btn {
+    font-size: 20px;
+    padding: 16px 50px;
+    background: linear-gradient(135deg, #0ff, #0aa);
+    border: none;
+    border-radius: 10px;
+    color: #000;
+    cursor: pointer;
+    font-weight: bold;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.4);
+}
+
+.btn:hover {
+    background: linear-gradient(135deg, #fff, #0ff);
+    transform: scale(1.05);
+    box-shadow: 0 0 40px rgba(0, 255, 255, 0.6);
+}
